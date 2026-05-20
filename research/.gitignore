@@ -1,0 +1,17 @@
+# Never commit API keys
+.env
+.env.*
+!.env.example
+
+# Local virtual env
+.venv/
+venv/
+
+# Scraped data (keep local; re-runnable)
+data/raw/*.json
+data/enriched/*.json
+reports/customer_voice_*.md
+
+# Python bytecode
+__pycache__/
+*.pyc
