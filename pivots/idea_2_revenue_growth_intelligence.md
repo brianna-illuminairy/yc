@@ -8,7 +8,7 @@
 
 ## One-Line Pitch
 
-We turn your sales conversations into ranked actions that improve your messaging, targeting, and conversion — continuously.
+We turn your customer conversations — calls, emails, chats, tickets, video — into ranked actions that improve your messaging, targeting, and conversion — continuously.
 
 ---
 
@@ -18,13 +18,13 @@ We turn your sales conversations into ranked actions that improve your messaging
 Turn every customer interaction a company captures into a ranked action that improves revenue and retention — automatically, continuously, in a closed loop.
 
 ### Product (1 sentence)
-An AI platform that integrates with Gong and your CRM, ingests sales transcripts and outcomes, and outputs ranked, specific actions: "Change your landing page hero from X to Y," "A/B test this email subject line based on what 340 customers actually said," "Your healthcare vertical uses 'patient throughput' 8x more than 'operational efficiency' — update your ads."
+An AI platform that ingests every customer communication — sales calls, emails, chats, support tickets, video meetings — alongside purchase outcomes, and outputs ranked, specific actions: "Change your landing page hero from X to Y," "A/B test this email subject line based on what 340 customers actually said," "Your healthcare vertical uses 'patient throughput' 8x more than 'operational efficiency' — update your ads."
 
 ### Wedge (1 sentence)
-Start with B2B companies that already have Gong + a CRM — one API, one join, massive untapped value sitting in transcripts nobody's analyzing.
+Start with B2B companies already capturing customer conversations (Gong, Outreach, Intercom, Zendesk) + a CRM — each channel already attributes conversations to a contact, so the identity join is built in.
 
 ### Why Now (1 sentence)
-LLMs can now analyze thousands of transcripts and extract patterns at near-zero marginal cost — this was impossible 2 years ago; Gong has 4,000+ customers recording every conversation but the data sits unused by marketing; Forrester says sales-marketing misalignment costs $1T+ annually; the capture infrastructure exists but the closed-loop intelligence layer doesn't.
+LLMs can now analyze thousands of conversations across channels (calls, emails, chats, tickets) and extract patterns at near-zero marginal cost — this was impossible 2 years ago; companies already capture customer interactions across Gong, Outreach, Intercom, Zendesk, and email but the data sits unused by marketing; Forrester says sales-marketing misalignment costs $1T+ annually; the capture infrastructure exists across multiple channels but the closed-loop intelligence layer doesn't.
 
 ### 10x Better?
 Today: a marketer begs for a Gong seat, manually listens to calls one by one, copy-pastes quotes into ChatGPT, rewrites landing page copy by gut, and has no way to measure if it worked. That's the actual workflow — confirmed by Gong's own community forum where users are building janky workarounds with Gong API + Zapier + ChatGPT + Notion + Clay. We replace that entire manual loop with continuous, automated, measured optimization.
@@ -51,17 +51,22 @@ Companies already record every sales interaction — but nobody closes the loop 
 
 A critical insight from building at both Amazon and Nerdy: the FULL "AI OS for companies" vision (every interaction across every system) requires solving identity resolution, timestamp normalization, event ordering, and cross-system sync — problems that even Segment ($3.2B acquisition) hasn't fully solved.
 
-**But this product doesn't need all of that.** The scoped version requires:
+**But this product doesn't need all of that.** Every customer communication channel already attributes the conversation to a contact. You're not stitching anonymous events — you're analyzing attributed conversations. The scoped version requires:
 
 | Input | Source | Complexity |
 |---|---|---|
-| Sales conversations | Gong/Chorus API | One integration — transcripts are rich, attributed, timestamped |
+| Sales calls/video | Gong, Chorus, Fireflies, Otter, Zoom | Transcripts are rich, attributed, timestamped |
+| Sales emails | Outreach, Salesloft, Gmail, Outlook | Already tied to a contact |
+| Chat/live chat | Intercom, Drift, Zendesk Chat | Already tied to a contact |
+| Text/SMS | Business texting platforms | Already tied to a contact |
+| Support tickets | Zendesk, Freshdesk | Already tied to a contact |
+| CS call recordings | Same as sales calls — Gong/Fireflies | Already tied to a contact |
 | Purchase outcome | CRM (HubSpot/Salesforce) | One join on contact ID or email |
 | Maybe: acquisition source | CRM source field / UTM | Already in CRM |
 
-The Gong record is self-contained and rich. It has the person, what they said, what they objected to, what resonated, what confused them. The CRM tells you the outcome. You don't need Zendesk, Kafka, S3, event streams, or identity graphs.
+Each channel already knows who the person is. An Intercom chat knows. A Zendesk ticket knows. An Outreach email knows. The identity join is built in at the channel level — you don't need Segment, you don't need a universal identity graph. You need: **person + what they said (across any channel) + did they buy/stay/churn.**
 
-**The scope is: revenue/growth intelligence on sales conversations. Not "AI OS for everything."**
+**The scope is: revenue/growth intelligence on customer conversations across all channels. Not "AI OS for everything."**
 
 ---
 
@@ -84,7 +89,7 @@ Research (May 2026) confirmed nobody is building this end-to-end:
 
 | Layer | Who Owns It | Gap |
 |---|---|---|
-| Capture conversations | Gong, Chorus, Attention, Sybill | Captured, locked in sales tools |
+| Capture conversations | Gong, Chorus, Attention, Sybill, Outreach, Intercom, Zendesk, Zoom | Captured, scattered across sales/CS/support tools |
 | Aggregate & analyze | Enterpret, BuildBetter, Insight7 | Outputs go to product teams, not marketing |
 | Test messaging | Wynter | Tests copy, doesn't know what customers said |
 | Generate content | Mutiny, Copy.ai | From CRM data, not aggregated conversation patterns |
